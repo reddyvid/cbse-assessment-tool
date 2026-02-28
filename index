@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBSE Assessment Tool</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+                
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-btn-primary-text: var(--color-slate-900);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        h1 {
+            color: var(--color-primary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .form-section {
+            background: var(--color-surface);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--color-border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        select, input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--color-background);
+            color: var(--color-text);
+            transition: all 0.2s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-focus-ring);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        #assessment-area {
+            display: none;
+        }
+
+        .question-card {
+            background: var(--color-surface);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--color-border);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .question-marks {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--color-background);
+        }
+
+        .option:hover {
+            border-color: var(--color-primary);
+            background: var(--color-secondary);
+        }
+
+        .option.selected {
+            border-color: var(--color-primary);
+            background: var(--color-secondary);
+        }
+
+        .option.correct {
+            border-color: var(--color-teal-500);
+            background: rgba(var(--color-teal-500-rgb), 0.1);
+        }
+
+        .option.incorrect {
+            border-color: #c0152f;
+            background: rgba(192, 21, 47, 0.1);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--color-background);
+            color: var(--color-text);
+            resize: vertical;
+        }
+
+        .results-card {
+            background: var(--color-surface);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            border: 1px solid var(--color-border);
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .score-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+        }
+
+        .performance-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            background: var(--color-background);
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--color-border);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .info-box {
+            background: var(--color-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .timer {
+            position: sticky;
+            top: 1rem;
+            background: var(--color-surface);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 2px solid var(--color-border);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background: var(--color-surface);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid var(--color-border);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close {
+            color: var(--color-text-secondary);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: var(--color-text);
+        }
+
+        .profile-card {
+            background: var(--color-background);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-info h3 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stats {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .explanation-box {
+            background: var(--color-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .explanation-box h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .step {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .step::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .performance-breakdown {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CBSE Assessment Tool</h1>
+            <p class="subtitle">Competency-Based Assessment for All Subjects</p>
+        </header>
+
+        <div id="setup-area">
+            <div class="form-section">
+                <h2 style="margin-bottom: 1.5rem; color: var(--color-primary);">Configure Your Assessment</h2>
+                
+                <div class="form-group">
+                    <label for="class-select">Select Class</label>
+                    <select id="class-select">
+                        <option value="">Choose Class</option>
+                        <option value="1">Class 1</option>
+                        <option value="2">Class 2</option>
+                        <option value="3">Class 3</option>
+                        <option value="4">Class 4</option>
+                        <option value="5">Class 5</option>
+                        <option value="6">Class 6</option>
+                        <option value="7">Class 7</option>
+                        <option value="8">Class 8</option>
+                        <option value="9">Class 9</option>
+                        <option value="10">Class 10</option>
+                        <option value="11">Class 11</option>
+                        <option value="12">Class 12</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject-select">Select Subject</label>
+                    <select id="subject-select" disabled>
+                        <option value="">Choose Subject</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="topic-select">Select Topic/Chapter</label>
+                    <select id="topic-select" disabled>
+                        <option value="">Choose Topic</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="question-count">Number of Questions</label>
+                    <select id="question-count">
+                        <option value="5">5 Questions</option>
+                        <option value="10" selected>10 Questions</option>
+                        <option value="15">15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-profile">Select Student Profile</label>
+                    <select id="student-profile">
+                        <option value="">Choose Profile</option>
+                    </select>
+                    <button type="button" class="btn-secondary" onclick="showProfileModal()" style="margin-top: 0.5rem; width: auto; min-width: auto; padding: 0.5rem 1rem;">+ Add New Profile</button>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="startAssessment()">Start Assessment</button>
+                    <button class="btn-secondary" onclick="viewProfiles()">Manage Profiles</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="assessment-area">
+            <div class="timer" id="timer">Time: 00:00</div>
+            
+            <div class="info-box">
+                <strong>Instructions:</strong> Answer all questions to the best of your ability. Select the correct option for MCQs and write detailed answers for subjective questions.
+            </div>
+
+            <div id="questions-container"></div>
+
+            <div class="button-group">
+                <button class="btn-primary" onclick="submitAssessment()">Submit Assessment</button>
+                <button class="btn-secondary" onclick="resetAssessment()">Start Over</button>
+            </div>
+        </div>
+
+        <div id="profile-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 style="color: var(--color-primary);">Add Student Profile</h2>
+                    <span class="close" onclick="closeProfileModal()">&times;</span>
+                </div>
+                <div class="form-group">
+                    <label for="profile-name">Student Name</label>
+                    <input type="text" id="profile-name" placeholder="Enter student name">
+                </div>
+                <div class="form-group">
+                    <label for="profile-class">Class</label>
+                    <select id="profile-class">
+                        <option value="">Select Class</option>
+                        <option value="1">Class 1</option>
+                        <option value="2">Class 2</option>
+                        <option value="3">Class 3</option>
+                        <option value="4">Class 4</option>
+                        <option value="5">Class 5</option>
+                        <option value="6">Class 6</option>
+                        <option value="7">Class 7</option>
+                        <option value="8">Class 8</option>
+                        <option value="9">Class 9</option>
+                        <option value="10">Class 10</option>
+                        <option value="11">Class 11</option>
+                        <option value="12">Class 12</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="profile-age">Age</label>
+                    <input type="number" id="profile-age" placeholder="Enter age" min="5" max="20">
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+                    <button class="btn-secondary" onclick="closeProfileModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="profiles-view" class="hidden">
+            <div class="form-section">
+                <h2 style="margin-bottom: 1.5rem; color: var(--color-primary);">Student Profiles</h2>
+                <div id="profiles-container"></div>
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="backToSetup()">Back to Assessment</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-area" class="hidden">
+            <div class="results-card">
+                <h2 style="margin-bottom: 2rem; color: var(--color-primary); text-align: center;">Assessment Results</h2>
+                
+                <div class="score-display">
+                    <div class="score-number" id="score-display">0%</div>
+                    <div class="score-label">Overall Score</div>
+                </div>
+
+                <div class="performance-breakdown">
+                    <div class="stat-card">
+                        <div class="stat-value" id="correct-count">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="incorrect-count">0</div>
+                        <div class="stat-label">Incorrect Answers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="time-taken">0:00</div>
+                        <div class="stat-label">Time Taken</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="grade-display">-</div>
+                        <div class="stat-label">Grade</div>
+                    </div>
+                </div>
+
+                <div class="button-group" style="margin-top: 2rem;">
+                    <button class="btn-primary" onclick="reviewAnswers()">Review Answers</button>
+                    <button class="btn-secondary" onclick="resetAssessment()">New Assessment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let studentProfiles = JSON.parse(localStorage.getItem('studentProfiles') || '[]');
+        let currentProfile = null;
+
+        function loadProfiles() {
+            const profileSelect = document.getElementById('student-profile');
+            profileSelect.innerHTML = '<option value="">Choose Profile</option>';
+            
+            studentProfiles.forEach((profile, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${profile.name} (Class ${profile.class})`;
+                profileSelect.appendChild(option);
+            });
+        }
+
+        function showProfileModal() {
+            document.getElementById('profile-modal').style.display = 'block';
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').style.display = 'none';
+            document.getElementById('profile-name').value = '';
+            document.getElementById('profile-class').value = '';
+            document.getElementById('profile-age').value = '';
+        }
+
+        function saveProfile() {
+            const name = document.getElementById('profile-name').value.trim();
+            const classValue = document.getElementById('profile-class').value;
+            const age = document.getElementById('profile-age').value;
+
+            if (!name || !classValue || !age) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const profile = {
+                name,
+                class: classValue,
+                age: parseInt(age),
+                assessments: [],
+                totalTests: 0,
+                averageScore: 0
+            };
+
+            studentProfiles.push(profile);
+            localStorage.setItem('studentProfiles', JSON.stringify(studentProfiles));
+            
+            loadProfiles();
+            closeProfileModal();
+            alert('Profile created successfully!');
+        }
+
+        function viewProfiles() {
+            document.getElementById('setup-area').style.display = 'none';
+            document.getElementById('profiles-view').classList.remove('hidden');
+            displayProfiles();
+        }
+
+        function displayProfiles() {
+            const container = document.getElementById('profiles-container');
+            container.innerHTML = '';
+
+            if (studentProfiles.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--color-text-secondary);">No profiles yet. Create your first student profile!</p>';
+                return;
+            }
+
+            studentProfiles.forEach((profile, index) => {
+                const card = document.createElement('div');
+                card.className = 'profile-card';
+                card.innerHTML = `
+                    <div class="profile-info">
+                        <h3>${profile.name}</h3>
+                        <div class="profile-stats">
+                            Class: ${profile.class} | Age: ${profile.age} | Tests: ${profile.totalTests} | Avg: ${profile.averageScore}%
+                        </div>
+                    </div>
+                    <button class="btn-secondary" onclick="deleteProfile(${index})" style="min-width: auto; padding: 0.5rem 1rem;">Delete</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteProfile(index) {
+            if (confirm('Are you sure you want to delete this profile?')) {
+                studentProfiles.splice(index, 1);
+                localStorage.setItem('studentProfiles', JSON.stringify(studentProfiles));
+                displayProfiles();
+                loadProfiles();
+            }
+        }
+
+        function backToSetup() {
+            document.getElementById('profiles-view').classList.add('hidden');
+            document.getElementById('setup-area').style.display = 'block';
+        }
+
+        const subjectsByClass = {
+            '1': ['Mathematics', 'English', 'Hindi', 'Environmental Studies'],
+            '2': ['Mathematics', 'English', 'Hindi', 'Environmental Studies'],
+            '3': ['Mathematics', 'English', 'Hindi', 'Environmental Studies'],
+            '4': ['Mathematics', 'English', 'Hindi', 'Environmental Studies', 'Science'],
+            '5': ['Mathematics', 'English', 'Hindi', 'Environmental Studies', 'Science', 'Social Studies'],
+            '6': ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi'],
+            '7': ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi'],
+            '8': ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi'],
+            '9': ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi', 'Information Technology'],
+            '10': ['Mathematics (Basic)', 'Mathematics (Standard)', 'Science', 'Social Science', 'English', 'Hindi', 'Computer Applications'],
+            '11': ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Computer Science', 'English', 'Economics', 'Accountancy', 'Business Studies'],
+            '12': ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Computer Science', 'English', 'Economics', 'Accountancy', 'Business Studies']
+        };
+
+        const topicsBySubject = {
+            'Mathematics': ['Numbers', 'Addition & Subtraction', 'Multiplication & Division', 'Shapes & Patterns', 'Measurement', 'Time & Money', 'Fractions', 'Data Handling'],
+            'Environmental Studies': ['My Family', 'Plants & Animals', 'Food & Health', 'Water', 'Travel & Communication', 'Our Environment'],
+            'Science': ['Living & Non-Living', 'Plants', 'Animals', 'Food & Nutrition', 'Water & Air', 'Natural Resources', 'Light & Sound', 'Force & Energy'],
+            'Social Studies': ['Our Community', 'Our Country India', 'Maps & Directions', 'Transport & Communication', 'Government & Democracy'],
+            'Mathematics (Basic)': ['Real Numbers', 'Polynomials', 'Linear Equations', 'Quadratic Equations', 'Arithmetic Progressions', 'Triangles', 'Circles'],
+            'Mathematics (Standard)': ['Real Numbers', 'Polynomials', 'Linear Equations', 'Quadratic Equations', 'Arithmetic Progressions', 'Triangles', 'Circles', 'Trigonometry'],
+            'Science': ['Physics - Light', 'Physics - Electricity', 'Physics - Magnetic Effects', 'Chemistry - Chemical Reactions', 'Chemistry - Acids & Bases', 'Biology - Life Processes', 'Biology - Heredity & Evolution'],
+            'Physics': ['Electrostatics', 'Current Electricity', 'Magnetic Effects', 'Electromagnetic Induction', 'Alternating Current', 'Optics', 'Modern Physics'],
+            'Chemistry': ['Solid State', 'Solutions', 'Electrochemistry', 'Chemical Kinetics', 'Coordination Compounds', 'Organic Chemistry'],
+            'Biology': ['Reproduction', 'Genetics', 'Evolution', 'Human Health', 'Ecology', 'Biotechnology'],
+            'Social Science': ['History - Nationalism', 'History - Industrialization', 'Geography - Resources', 'Geography - Agriculture', 'Political Science - Democracy', 'Economics - Development'],
+            'English': ['Reading Comprehension', 'Writing Skills', 'Grammar', 'Literature - Prose', 'Literature - Poetry'],
+            'Hindi': ['Reading Comprehension', 'Writing Skills', 'Grammar', 'Literature'],
+            'Computer Science': ['Python Programming', 'Data Structures', 'Database Management', 'Computer Networks'],
+            'Information Technology': ['Digital Documentation', 'Electronic Spreadsheet', 'Database Management', 'Web Applications'],
+            'Computer Applications': ['HTML', 'JavaScript', 'Database Concepts', 'Networking'],
+            'Economics': ['Microeconomics', 'Macroeconomics', 'Indian Economy', 'National Income'],
+            'Accountancy': ['Financial Statements', 'Partnership Accounts', 'Company Accounts', 'Cash Flow Statement'],
+            'Business Studies': ['Business Management', 'Marketing', 'Finance', 'Human Resource Management']
+        };
+
+        const questionBank = {
+            'Numbers': [
+                {
+                    type: 'mcq',
+                    question: 'What comes after 19?',
+                    options: ['18', '20', '21', '22'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: 'Which number is the smallest?',
+                    options: ['45', '54', '34', '43'],
+                    correct: 2,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Write the number names from 1 to 10.',
+                    marks: 2
+                },
+                {
+                    type: 'mcq',
+                    question: '5 + 3 = ?',
+                    options: ['6', '7', '8', '9'],
+                    correct: 2,
+                    marks: 1
+                }
+            ],
+            'Addition & Subtraction': [
+                {
+                    type: 'mcq',
+                    question: '15 + 12 = ?',
+                    options: ['25', '27', '28', '26'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: '20 - 8 = ?',
+                    options: ['10', '11', '12', '13'],
+                    correct: 2,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Solve: Ram has 25 marbles. He gave 7 marbles to his friend. How many marbles does Ram have now?',
+                    marks: 2
+                },
+                {
+                    type: 'mcq',
+                    question: 'What is the sum of 14 and 16?',
+                    options: ['28', '29', '30', '31'],
+                    correct: 2,
+                    marks: 1
+                }
+            ],
+            'Shapes & Patterns': [
+                {
+                    type: 'mcq',
+                    question: 'How many sides does a triangle have?',
+                    options: ['2', '3', '4', '5'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: 'A circle has:',
+                    options: ['No corners', '1 corner', '2 corners', '3 corners'],
+                    correct: 0,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Draw a square and a rectangle. Write how they are different.',
+                    marks: 2
+                }
+            ],
+            'My Family': [
+                {
+                    type: 'mcq',
+                    question: 'Who are the members of a family?',
+                    options: ['Only parents', 'Only children', 'Parents, children and grandparents', 'Only friends'],
+                    correct: 2,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Write three ways in which family members help each other.',
+                    marks: 2
+                },
+                {
+                    type: 'mcq',
+                    question: 'A family tree shows:',
+                    options: ['Types of trees', 'Family relationships', 'Garden plants', 'Forest animals'],
+                    correct: 1,
+                    marks: 1
+                }
+            ],
+            'Plants & Animals': [
+                {
+                    type: 'mcq',
+                    question: 'Plants need _____ to make food.',
+                    options: ['Darkness', 'Sunlight', 'Ice', 'Wind'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: 'Which animal gives us milk?',
+                    options: ['Dog', 'Cat', 'Cow', 'Hen'],
+                    correct: 2,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Name three animals that live in water and three that live on land.',
+                    marks: 2
+                }
+            ],
+            'Living & Non-Living': [
+                {
+                    type: 'mcq',
+                    question: 'Which of these is a living thing?',
+                    options: ['Stone', 'Tree', 'Chair', 'Book'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: 'Living things need food, water and:',
+                    options: ['Books', 'Air', 'Toys', 'Pencils'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'List three differences between living and non-living things.',
+                    marks: 3
+                }
+            ],
+            'Our Community': [
+                {
+                    type: 'mcq',
+                    question: 'A person who teaches students is called a:',
+                    options: ['Doctor', 'Teacher', 'Farmer', 'Carpenter'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Name five community helpers and write what they do.',
+                    marks: 3
+                },
+                {
+                    type: 'mcq',
+                    question: 'Where do we go to buy medicines?',
+                    options: ['Bank', 'Hospital', 'Pharmacy', 'School'],
+                    correct: 2,
+                    marks: 1
+                }
+            ],
+            'Number Systems': [
+                {
+                    type: 'mcq',
+                    question: 'Which of the following is an irrational number?',
+                    options: ['√16', '√2', '0.333...', '22/7'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: 'The decimal expansion of a rational number is:',
+                    options: ['Always terminating', 'Always non-terminating', 'Either terminating or non-terminating repeating', 'Neither terminating nor repeating'],
+                    correct: 2,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Prove that √5 is an irrational number using the method of contradiction.',
+                    marks: 3
+                },
+                {
+                    type: 'mcq',
+                    question: 'The value of (2³)² is:',
+                    options: ['32', '64', '128', '256'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Express 0.235̄ (where 35 is repeating) as a rational number in the form p/q.',
+                    marks: 2
+                }
+            ],
+            'Algebra': [
+                {
+                    type: 'mcq',
+                    question: 'The degree of the polynomial 3x² + 2x + 1 is:',
+                    options: ['1', '2', '3', '0'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: 'If one zero of the polynomial p(x) = x² - 5x + k is 2, then the value of k is:',
+                    options: ['2', '4', '6', '8'],
+                    correct: 2,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Find the zeroes of the quadratic polynomial x² - 3x - 10 and verify the relationship between zeroes and coefficients.',
+                    marks: 3
+                },
+                {
+                    type: 'mcq',
+                    question: 'The quadratic formula is given by:',
+                    options: ['x = -b ± √(b² - 4ac) / 2a', 'x = b ± √(b² - 4ac) / 2a', 'x = -b ± √(b² + 4ac) / 2a', 'x = b ± √(b² + 4ac) / 2a'],
+                    correct: 0,
+                    marks: 1
+                }
+            ],
+            'Physics - Electricity': [
+                {
+                    type: 'mcq',
+                    question: 'The SI unit of electric current is:',
+                    options: ['Volt', 'Ampere', 'Ohm', 'Watt'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: "Ohm's law states that V = IR. If voltage is doubled and resistance remains constant, current will:",
+                    options: ['Remain same', 'Double', 'Halve', 'Quadruple'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Three resistors of 2Ω, 3Ω, and 6Ω are connected in parallel. Calculate the equivalent resistance of the combination.',
+                    marks: 3
+                },
+                {
+                    type: 'mcq',
+                    question: 'Electric power is measured in:',
+                    options: ['Joules', 'Watts', 'Amperes', 'Coulombs'],
+                    correct: 1,
+                    marks: 1
+                }
+            ],
+            'Chemistry - Chemical Reactions': [
+                {
+                    type: 'mcq',
+                    question: 'When a magnesium ribbon burns in air, it forms:',
+                    options: ['Magnesium hydroxide', 'Magnesium carbonate', 'Magnesium oxide', 'Magnesium chloride'],
+                    correct: 2,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: 'Which type of reaction is represented by: AB → A + B?',
+                    options: ['Combination', 'Decomposition', 'Displacement', 'Double displacement'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Write a balanced chemical equation for the reaction between zinc and dilute sulphuric acid. Name the type of reaction and the gas evolved.',
+                    marks: 3
+                },
+                {
+                    type: 'mcq',
+                    question: 'The process of coating iron with zinc to prevent rusting is called:',
+                    options: ['Galvanization', 'Electroplating', 'Anodization', 'Vulcanization'],
+                    correct: 0,
+                    marks: 1
+                }
+            ],
+            'Biology - Life Processes': [
+                {
+                    type: 'mcq',
+                    question: 'The process by which green plants make their own food is called:',
+                    options: ['Respiration', 'Photosynthesis', 'Transpiration', 'Excretion'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: 'Which of the following is the end product of aerobic respiration?',
+                    options: ['Lactic acid', 'Ethanol', 'Carbon dioxide and water', 'Glucose'],
+                    correct: 2,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Explain the process of nutrition in Amoeba with the help of steps involved.',
+                    marks: 3
+                },
+                {
+                    type: 'mcq',
+                    question: 'The excretory unit of kidney is called:',
+                    options: ['Neuron', 'Nephron', 'Alveoli', 'Villus'],
+                    correct: 1,
+                    marks: 1
+                }
+            ],
+            'History - Nationalism': [
+                {
+                    type: 'mcq',
+                    question: 'The French Revolution began in which year?',
+                    options: ['1776', '1789', '1799', '1815'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: 'Who was known as the "Iron Chancellor" of Germany?',
+                    options: ['Napoleon Bonaparte', 'Otto von Bismarck', 'Kaiser Wilhelm II', 'Adolf Hitler'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Explain the role of Giuseppe Mazzini in the unification of Italy.',
+                    marks: 3
+                }
+            ],
+            'Geography - Resources': [
+                {
+                    type: 'mcq',
+                    question: 'Which of the following is a renewable resource?',
+                    options: ['Coal', 'Petroleum', 'Solar energy', 'Natural gas'],
+                    correct: 2,
+                    marks: 1
+                },
+                {
+                    type: 'mcq',
+                    question: 'The process of soil formation is called:',
+                    options: ['Erosion', 'Weathering', 'Leaching', 'Pedogenesis'],
+                    correct: 3,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Explain the importance of conservation of resources. Suggest three methods to conserve water resources.',
+                    marks: 3
+                }
+            ],
+            'Reading Comprehension': [
+                {
+                    type: 'mcq',
+                    question: 'The main purpose of reading comprehension passages is to:',
+                    options: ['Test vocabulary', 'Test understanding of text', 'Test grammar', 'Test spelling'],
+                    correct: 1,
+                    marks: 1
+                },
+                {
+                    type: 'subjective',
+                    question: 'Read the following sentence and identify the tone: "The dark clouds gathered ominously, casting shadows across the deserted street." What is the tone and mood created?',
+                    marks: 2
+                }
+            ],
+            'Python Programming': [
+                {
+                    type: 'mcq',
+                    question: 'Which of the following is the correct syntax to print "Hello World" in Python?',
+                    options: ['echo("Hello World")', 'print("Hello World")', 'printf("Hello World")', 'cout << "Hello World"'],
+                    correct: 1,
+                    marks: 1,
+                    explanation: 'In Python, we use the print() function to display output. The correct syntax is print("Hello World").',
+                    steps: [
+                        'Python uses built-in functions for common operations',
+                        'The print() function is used to display text or variables',
+                        'Text must be enclosed in quotes (single or double)',
+                        'Example: print("Hello") or print(\'Hello\')'
+                    ]
+                },
+                {
+                    type: 'mcq',
+                    question: 'Which data type is used to store whole numbers in Python?',
+                    options: ['float', 'int', 'str', 'bool'],
+                    correct: 1,
+                    marks: 1,
+                    explanation: 'The "int" data type is used for integers (whole numbers) in Python.',
+                    steps: [
+                        'Python has several data types: int, float, str, bool',
+                        'int - stores whole numbers like 5, 100, -42',
+                        'float - stores decimal numbers like 3.14, -0.5',
+                        'str - stores text like "hello"',
+                        'bool - stores True or False'
+                    ]
+                },
+                {
+                    type: 'subjective',
+                    question: 'Write a Python program to find the factorial of a number using a for loop.',
+                    marks: 3,
+                    explanation: 'Factorial is calculated by multiplying all positive integers up to that number.',
+                    steps: [
+                        'Initialize result variable to 1',
+                        'Use for loop to iterate from 1 to n',
+                        'Multiply result by each number in the loop',
+                        'Example: 5! = 1×2×3×4×5 = 120'
+                    ]
+                }
+            ]
+        };
+
+        const explanations = {
+            'Numbers': {
+                'What comes after 19?': {
+                    explanation: 'Numbers follow a sequence. After 19 comes 20.',
+                    steps: ['Count: 17, 18, 19, and then 20', 'Each number increases by 1']
+                },
+                'Which number is the smallest?': {
+                    explanation: 'To find the smallest number, compare all numbers and pick the one with the lowest value.',
+                    steps: ['Compare: 45, 54, 34, 43', '34 is smaller than all others', 'Answer: 34']
+                },
+                '5 + 3 = ?': {
+                    explanation: 'Addition means putting numbers together.',
+                    steps: ['Start with 5', 'Add 3 more', 'Count: 5 + 1 = 6, 6 + 1 = 7, 7 + 1 = 8', 'Answer: 8']
+                }
+            },
+            'Addition & Subtraction': {
+                '15 + 12 = ?': {
+                    explanation: 'When adding two-digit numbers, we can add tens and ones separately.',
+                    steps: ['Break down: 15 = 10 + 5, and 12 = 10 + 2', 'Add tens: 10 + 10 = 20', 'Add ones: 5 + 2 = 7', 'Combine: 20 + 7 = 27']
+                },
+                '20 - 8 = ?': {
+                    explanation: 'Subtraction means taking away from a number.',
+                    steps: ['Start with 20', 'Take away 8', 'Count back: 20 - 8 = 12', 'Answer: 12']
+                }
+            },
+            'Shapes & Patterns': {
+                'How many sides does a triangle have?': {
+                    explanation: 'A triangle is a shape with three straight sides and three corners.',
+                    steps: ['Tri means three', 'Count the sides of a triangle: 1, 2, 3', 'Answer: 3 sides']
+                },
+                'A circle has:': {
+                    explanation: 'A circle is a round shape with no corners or straight sides.',
+                    steps: ['A circle is perfectly round', 'It has no straight sides', 'It has no corners or angles', 'Answer: No corners']
+                }
+            }
+        };
+
+        let currentAssessment = {
+            questions: [],
+            answers: {},
+            startTime: null,
+            endTime: null
+        };
+
+        let timerInterval = null;
+
+        document.getElementById('class-select').addEventListener('change', function() {
+            const classValue = this.value;
+            const subjectSelect = document.getElementById('subject-select');
+            const topicSelect = document.getElementById('topic-select');
+            
+            subjectSelect.innerHTML = '<option value="">Choose Subject</option>';
+            topicSelect.innerHTML = '<option value="">Choose Topic</option>';
+            topicSelect.disabled = true;
+            
+            if (classValue && subjectsByClass[classValue]) {
+                subjectSelect.disabled = false;
+                subjectsByClass[classValue].forEach(subject => {
+                    const option = document.createElement('option');
+                    option.value = subject;
+                    option.textContent = subject;
+                    subjectSelect.appendChild(option);
+                });
+            } else {
+                subjectSelect.disabled = true;
+            }
+        });
+
+        document.getElementById('subject-select').addEventListener('change', function() {
+            const subject = this.value;
+            const topicSelect = document.getElementById('topic-select');
+            
+            topicSelect.innerHTML = '<option value="">Choose Topic</option>';
+            
+            if (subject && topicsBySubject[subject]) {
+                topicSelect.disabled = false;
+                topicsBySubject[subject].forEach(topic => {
+                    const option = document.createElement('option');
+                    option.value = topic;
+                    option.textContent = topic;
+                    topicSelect.appendChild(option);
+                });
+            } else {
+                topicSelect.disabled = true;
+            }
+        });
+
+        function startAssessment() {
+            const profileIndex = document.getElementById('student-profile').value;
+            const classValue = document.getElementById('class-select').value;
+            const subject = document.getElementById('subject-select').value;
+            const topic = document.getElementById('topic-select').value;
+            const questionCount = parseInt(document.getElementById('question-count').value);
+
+            if (profileIndex === '') {
+                alert('Please select a student profile first.');
+                return;
+            }
+
+            if (!classValue || !subject || !topic) {
+                alert('Please select class, subject, and topic to begin assessment.');
+                return;
+            }
+
+            currentProfile = studentProfiles[profileIndex];
+
+            const availableQuestions = questionBank[topic] || [];
+            
+            if (availableQuestions.length === 0) {
+                alert('No questions available for this topic yet. Please select another topic.');
+                return;
+            }
+
+            const selectedQuestions = [];
+            const questionIndices = [];
+            
+            while (selectedQuestions.length < Math.min(questionCount, availableQuestions.length)) {
+                const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+                if (!questionIndices.includes(randomIndex)) {
+                    questionIndices.push(randomIndex);
+                    selectedQuestions.push({...availableQuestions[randomIndex], id: selectedQuestions.length});
+                }
+            }
+
+            currentAssessment.questions = selectedQuestions;
+            currentAssessment.answers = {};
+            currentAssessment.startTime = Date.now();
+
+            displayQuestions();
+            startTimer();
+
+            document.getElementById('setup-area').style.display = 'none';
+            document.getElementById('assessment-area').style.display = 'block';
+            document.getElementById('results-area').classList.add('hidden');
+        }
+
+        function displayQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            currentAssessment.questions.forEach((q, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                questionCard.id = `question-${q.id}`;
+
+                let questionHTML = `
+                    <div class="question-header">
+                        <span class="question-number">Question ${index + 1}</span>
+                        <span class="question-marks">${q.marks} Mark${q.marks > 1 ? 's' : ''}</span>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                `;
+
+                if (q.type === 'mcq') {
+                    questionHTML += '<div class="options">';
+                    q.options.forEach((option, optIndex) => {
+                        questionHTML += `
+                            <div class="option" onclick="selectOption(${q.id}, ${optIndex})">
+                                <input type="radio" name="q${q.id}" value="${optIndex}" id="q${q.id}_opt${optIndex}" style="margin-right: 0.5rem;">
+                                <label for="q${q.id}_opt${optIndex}" style="cursor: pointer; margin: 0;">${option}</label>
+                            </div>
+                        `;
+                    });
+                    questionHTML += '</div>';
+                } else {
+                    questionHTML += `<textarea id="answer-${q.id}" placeholder="Write your answer here..."></textarea>`;
+                }
+
+                questionCard.innerHTML = questionHTML;
+                container.appendChild(questionCard);
+            });
+        }
+
+        function selectOption(questionId, optionIndex) {
+            currentAssessment.answers[questionId] = optionIndex;
+            
+            const questionCard = document.getElementById(`question-${questionId}`);
+            const options = questionCard.querySelectorAll('.option');
+            options.forEach((opt, idx) => {
+                if (idx === optionIndex) {
+                    opt.classList.add('selected');
+                    opt.querySelector('input').checked = true;
+                } else {
+                    opt.classList.remove('selected');
+                }
+            });
+        }
+
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            
+            timerInterval = setInterval(() => {
+                const elapsed = Date.now() - currentAssessment.startTime;
+                const minutes = Math.floor(elapsed / 60000);
+                const seconds = Math.floor((elapsed % 60000) / 1000);
+                timerElement.textContent = `Time: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function submitAssessment() {
+            if (Object.keys(currentAssessment.answers).length === 0) {
+                if (!confirm('You have not answered any questions. Do you want to submit anyway?')) {
+                    return;
+                }
+            }
+
+            currentAssessment.questions.forEach(q => {
+                if (q.type === 'subjective') {
+                    const answer = document.getElementById(`answer-${q.id}`).value;
+                    currentAssessment.answers[q.id] = answer;
+                }
+            });
+
+            currentAssessment.endTime = Date.now();
+            clearInterval(timerInterval);
+
+            calculateResults();
+            saveAssessmentToProfile();
+            displayResults();
+
+            document.getElementById('assessment-area').style.display = 'none';
+            document.getElementById('results-area').classList.remove('hidden');
+        }
+
+        function saveAssessmentToProfile() {
+            if (currentProfile) {
+                const assessment = {
+                    date: new Date().toLocaleDateString(),
+                    subject: document.getElementById('subject-select').value,
+                    topic: document.getElementById('topic-select').value,
+                    score: currentAssessment.results.percentage,
+                    correctCount: currentAssessment.results.correctCount,
+                    totalQuestions: currentAssessment.questions.length
+                };
+
+                const profileIndex = studentProfiles.findIndex(p => p.name === currentProfile.name && p.class === currentProfile.class);
+                if (profileIndex !== -1) {
+                    studentProfiles[profileIndex].assessments.push(assessment);
+                    studentProfiles[profileIndex].totalTests++;
+                    
+                    const totalScore = studentProfiles[profileIndex].assessments.reduce((sum, a) => sum + a.score, 0);
+                    studentProfiles[profileIndex].averageScore = Math.round(totalScore / studentProfiles[profileIndex].totalTests);
+                    
+                    localStorage.setItem('studentProfiles', JSON.stringify(studentProfiles));
+                }
+            }
+        }
+
+        function calculateResults() {
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let totalMarks = 0;
+            let obtainedMarks = 0;
+
+            currentAssessment.questions.forEach(q => {
+                totalMarks += q.marks;
+                
+                if (q.type === 'mcq') {
+                    const userAnswer = currentAssessment.answers[q.id];
+                    if (userAnswer === q.correct) {
+                        correctCount++;
+                        obtainedMarks += q.marks;
+                    } else if (userAnswer !== undefined) {
+                        incorrectCount++;
+                    }
+                }
+            });
+
+            currentAssessment.results = {
+                correctCount,
+                incorrectCount,
+                totalMarks,
+                obtainedMarks,
+                percentage: totalMarks > 0 ? Math.round((obtainedMarks / totalMarks) * 100) : 0
+            };
+        }
+
+        function displayResults() {
+            const results = currentAssessment.results;
+            const timeTaken = Math.floor((currentAssessment.endTime - currentAssessment.startTime) / 1000);
+            const minutes = Math.floor(timeTaken / 60);
+            const seconds = timeTaken % 60;
+
+            document.getElementById('score-display').textContent = `${results.percentage}%`;
+            document.getElementById('correct-count').textContent = results.correctCount;
+            document.getElementById('incorrect-count').textContent = results.incorrectCount;
+            document.getElementById('time-taken').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            let grade = 'E';
+            if (results.percentage >= 91) grade = 'A1';
+            else if (results.percentage >= 81) grade = 'A2';
+            else if (results.percentage >= 71) grade = 'B1';
+            else if (results.percentage >= 61) grade = 'B2';
+            else if (results.percentage >= 51) grade = 'C1';
+            else if (results.percentage >= 41) grade = 'C2';
+            else if (results.percentage >= 33) grade = 'D';
+
+            document.getElementById('grade-display').textContent = grade;
+        }
+
+        function reviewAnswers() {
+            document.getElementById('results-area').classList.add('hidden');
+            document.getElementById('assessment-area').style.display = 'block';
+
+            currentAssessment.questions.forEach(q => {
+                const questionCard = document.getElementById(`question-${q.id}`);
+                
+                if (q.type === 'mcq') {
+                    const options = questionCard.querySelectorAll('.option');
+                    const userAnswer = currentAssessment.answers[q.id];
+                    
+                    options.forEach((opt, idx) => {
+                        opt.style.pointerEvents = 'none';
+                        
+                        if (idx === q.correct) {
+                            opt.classList.add('correct');
+                        }
+                        if (idx === userAnswer && userAnswer !== q.correct) {
+                            opt.classList.add('incorrect');
+                        }
+                    });
+
+                    if (userAnswer !== q.correct) {
+                        const explanationBox = document.createElement('div');
+                        explanationBox.className = 'explanation-box';
+                        
+                        let explanationHTML = '<h4>💡 Explanation</h4>';
+                        
+                        if (q.explanation) {
+                            explanationHTML += `<p><strong>Why this answer is correct:</strong> ${q.explanation}</p>`;
+                        }
+                        
+                        if (q.steps && q.steps.length > 0) {
+                            explanationHTML += '<p><strong>Step-by-step solution:</strong></p>';
+                            q.steps.forEach(step => {
+                                explanationHTML += `<div class="step">${step}</div>`;
+                            });
+                        }
+                        
+                        if (!q.explanation && !q.steps) {
+                            const topic = document.getElementById('topic-select').value;
+                            if (explanations[topic] && explanations[topic][q.question]) {
+                                const exp = explanations[topic][q.question];
+                                explanationHTML += `<p><strong>Why this answer is correct:</strong> ${exp.explanation}</p>`;
+                                explanationHTML += '<p><strong>Step-by-step solution:</strong></p>';
+                                exp.steps.forEach(step => {
+                                    explanationHTML += `<div class="step">${step}</div>`;
+                                });
+                            } else {
+                                explanationHTML += `<p>The correct answer is: <strong>${q.options[q.correct]}</strong></p>`;
+                            }
+                        }
+                        
+                        explanationBox.innerHTML = explanationHTML;
+                        questionCard.appendChild(explanationBox);
+                    }
+                } else if (q.type === 'subjective') {
+                    if (q.explanation || q.steps) {
+                        const explanationBox = document.createElement('div');
+                        explanationBox.className = 'explanation-box';
+                        
+                        let explanationHTML = '<h4>💡 Guidance for this question</h4>';
+                        
+                        if (q.explanation) {
+                            explanationHTML += `<p><strong>Key concept:</strong> ${q.explanation}</p>`;
+                        }
+                        
+                        if (q.steps && q.steps.length > 0) {
+                            explanationHTML += '<p><strong>Approach:</strong></p>';
+                            q.steps.forEach(step => {
+                                explanationHTML += `<div class="step">${step}</div>`;
+                            });
+                        }
+                        
+                        explanationBox.innerHTML = explanationHTML;
+                        questionCard.appendChild(explanationBox);
+                    }
+                }
+            });
+
+            const buttons = document.querySelector('#assessment-area .button-group');
+            buttons.innerHTML = '<button class="btn-secondary" onclick="resetAssessment()">Start New Assessment</button>';
+        }
+
+        function resetAssessment() {
+            clearInterval(timerInterval);
+            
+            currentAssessment = {
+                questions: [],
+                answers: {},
+                startTime: null,
+                endTime: null
+            };
+
+            document.getElementById('setup-area').style.display = 'block';
+            document.getElementById('assessment-area').style.display = 'none';
+            document.getElementById('results-area').classList.add('hidden');
+            document.getElementById('profiles-view').classList.add('hidden');
+
+            document.getElementById('class-select').value = '';
+            document.getElementById('subject-select').innerHTML = '<option value="">Choose Subject</option>';
+            document.getElementById('subject-select').disabled = true;
+            document.getElementById('topic-select').innerHTML = '<option value="">Choose Topic</option>';
+            document.getElementById('topic-select').disabled = true;
+        }
+
+        window.onload = function() {
+            loadProfiles();
+        };
+    </script>
+</body>
+</html>
